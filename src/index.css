@@ -1,0 +1,75 @@
+@import './theme/stock-market.css';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--sm-bg-dark);
+  color: var(--sm-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  /* Futuristic chart background: dark base + faint grid + soft glowing lines + subtle candlesticks */
+  background-image:
+    /* 1. Very faint grid */
+    linear-gradient(to right, var(--sm-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sm-grid) 1px, transparent 1px),
+    /* 2. Soft glowing "line graph" bands - blue lower, purple upper */
+    linear-gradient(165deg, transparent 0%, transparent 40%, rgba(96, 165, 250, 0.06) 55%, transparent 70%),
+    linear-gradient(120deg, transparent 0%, transparent 35%, rgba(167, 139, 250, 0.05) 50%, transparent 65%),
+    linear-gradient(200deg, transparent 0%, rgba(96, 165, 250, 0.04) 30%, transparent 50%),
+    /* 3. Repeating candlestick-like vertical strokes */
+    linear-gradient(90deg, transparent 0%, rgba(167, 139, 250, 0.07) 0.15%, transparent 0.35%),
+    linear-gradient(90deg, transparent 0%, rgba(244, 114, 182, 0.05) 0.25%, transparent 0.45%),
+    linear-gradient(90deg, transparent 0%, rgba(96, 165, 250, 0.06) 0.4%, transparent 0.6%),
+    /* 4. Soft radial glows (depth) */
+    radial-gradient(ellipse 80% 50% at 20% 80%, rgba(96, 165, 250, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 85% 20%, rgba(167, 139, 250, 0.06) 0%, transparent 50%);
+  background-size:
+    32px 32px,
+    32px 32px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    120px 100%,
+    140px 100%,
+    100px 100%,
+    100% 100%,
+    100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 20px 0, 40px 0, 0 0, 0 0;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, repeat, no-repeat, no-repeat;
+}
+
+/* Thick soft "glowing line graph" overlay (like reference image) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(105deg, transparent 0%, transparent 45%, rgba(96, 165, 250, 0.12) 58%, transparent 72%),
+    linear-gradient(75deg, transparent 0%, transparent 50%, rgba(167, 139, 250, 0.1) 62%, transparent 78%),
+    radial-gradient(ellipse 100% 60% at 30% 70%, rgba(96, 165, 250, 0.1) 0%, transparent 45%),
+    radial-gradient(ellipse 70% 50% at 75% 25%, rgba(244, 114, 182, 0.06) 0%, transparent 45%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+code {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}

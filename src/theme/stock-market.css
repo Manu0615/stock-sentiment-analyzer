@@ -1,0 +1,42 @@
+/**
+ * Stock Market Theme — Futuristic chart background
+ * Dark blue-black, soft glowing lines, subtle grid, candlestick depth
+ */
+
+:root {
+  --sm-bg-dark: #050810;
+  --sm-bg-panel: rgba(8, 12, 24, 0.85);
+  --sm-bg-card: rgba(10, 16, 32, 0.9);
+  --sm-bg-elevated: rgba(14, 20, 38, 0.95);
+  
+  --sm-bull: #60a5fa;
+  --sm-bull-bright: #93c5fd;
+  --sm-bull-dim: rgba(96, 165, 250, 0.18);
+  --sm-bull-glow: rgba(96, 165, 250, 0.35);
+  
+  --sm-purple: #a78bfa;
+  --sm-purple-dim: rgba(167, 139, 250, 0.12);
+  --sm-purple-glow: rgba(167, 139, 250, 0.28);
+  
+  --sm-bear: #f472b6;
+  --sm-bear-dim: rgba(244, 114, 182, 0.18);
+  --sm-bear-glow: rgba(244, 114, 182, 0.25);
+  
+  --sm-neutral: #64748b;
+  --sm-neutral-dim: rgba(100, 116, 139, 0.2);
+  
+  --sm-grid: rgba(96, 165, 250, 0.04);
+  --sm-border: rgba(96, 165, 250, 0.1);
+  --sm-text: #e2e8f0;
+  --sm-text-muted: #94a3b8;
+}
+
+.sm-panel {
+  background: var(--sm-bg-panel);
+  border: 1px solid var(--sm-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.sm-bull-accent { border-left: 3px solid var(--sm-bull); }
+.sm-bear-accent { border-left: 3px solid var(--sm-bear); }
