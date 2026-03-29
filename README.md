@@ -25,6 +25,12 @@ The project is already set up with `HOST=0.0.0.0` in `.env` so the dev server is
 
 ---
 
+## 🚀 Note
+This project is focused on frontend architecture and functionality.
+API keys are removed for security reasons.
+
+---
+
 ## Available Scripts
 
 In the project directory, you can run:
